@@ -1,0 +1,17 @@
+AlphaQubit TypeScript
+
+Independent implementation of the recurrent decoder described by
+Bausch et al., Learning high-accuracy error decoding for quantum processors.
+Nature 635, 834–840 (2024). https://doi.org/10.1038/s41586-024-08148-8
+
+Example data from Google Quantum AI Team (2022), Data for "Suppressing
+quantum errors by scaling a surface code logical qubit", Zenodo v1.
+https://doi.org/10.5281/zenodo.6804040
+Licensed under Creative Commons Attribution 4.0 International.
+https://creativecommons.org/licenses/by/4.0/
+
+The example includes the odd-indexed shots of surface_code_bZ_d3_r03_center_3_5.
+Detector bits are reordered into patch coordinates and repacked. Logical
+labels retain the corresponding order. The example weights were trained
+locally with this implementation using the even-indexed data and fitted
+detector error model. The offline explorer embeds the same examples.

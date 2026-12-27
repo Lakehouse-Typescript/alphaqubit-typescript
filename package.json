@@ -1,0 +1,63 @@
+{
+  "name": "alphaqubit-typescript",
+  "version": "0.1.0",
+  "description": "Train and run a recurrent transformer for rotated surface-code quantum error correction in TypeScript.",
+  "license": "Apache-2.0",
+  "type": "module",
+  "sideEffects": false,
+  "engines": {
+    "node": ">=20"
+  },
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./package.json": "./package.json",
+    "./sycamore.json": "./examples/sycamore/model.json"
+  },
+  "bin": {
+    "alphaqubit-ts": "./dist/cli.js"
+  },
+  "files": [
+    "dist",
+    "examples",
+    "LICENSE",
+    "NOTICE",
+    "FEATURES.md",
+    "reference/README.md",
+    "reference/*.mjs",
+    "reference/*.py",
+    "scripts/*.mjs",
+    "scripts/*.html"
+  ],
+  "keywords": [
+    "alphaqubit",
+    "quantum-error-correction",
+    "surface-code",
+    "transformer",
+    "stim",
+    "typescript"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.json && node -e \"require('node:fs').chmodSync('dist/cli.js', 0o755)\"",
+    "typecheck": "tsc --noEmit && tsc -p tsconfig.examples.json",
+    "test": "npm run build && node --test test/*.test.mjs",
+    "demo": "npm run build && node examples/decode.mjs",
+    "coverage": "npm run build && node --experimental-test-coverage --test-coverage-include=\"dist/*.js\" --test test/*.test.mjs",
+    "prepack": "npm run build",
+    "format": "prettier --write src examples/*.mjs examples/*.ts test/*.mjs reference/*.mjs scripts/*.mjs scripts/*.html package.json tsconfig*.json",
+    "inspector": "npm run build && node scripts/inspector.mjs",
+    "reference:browser": "npm run inspector && node reference/browser.mjs",
+    "reference:package": "node reference/package.mjs"
+  },
+  "devDependencies": {
+    "@types/node": ">=20",
+    "esbuild": ">=0.21",
+    "playwright-core": ">=1.45",
+    "prettier": ">=3",
+    "typescript": ">=5.9"
+  }
+}

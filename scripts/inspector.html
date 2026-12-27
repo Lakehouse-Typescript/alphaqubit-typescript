@@ -1,0 +1,617 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Sycamore shot explorer · AlphaQubit TypeScript</title>
+    <style>
+      :root {
+        --paper: #f4f6f7;
+        --ink: #142839;
+        --muted: #516879;
+        --line: #d7e1e6;
+        --teal: #007369;
+        --x: #6750a0;
+        --z: #13796d;
+        --event: #ffd164;
+        --mono: ui-monospace, "DejaVu Sans Mono", monospace;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        background: var(--paper);
+        font:
+          15px/1.5 system-ui,
+          sans-serif;
+        color: var(--ink);
+        font-variant-numeric: tabular-nums;
+      }
+      main,
+      header > div,
+      footer {
+        width: min(1080px, 92%);
+        margin: auto;
+      }
+      header {
+        background: var(--ink);
+        color: white;
+      }
+      header > div,
+      .row,
+      .brand,
+      nav,
+      .picker,
+      .legend,
+      .pair,
+      footer {
+        display: flex;
+        align-items: center;
+      }
+      header > div {
+        min-height: 66px;
+        justify-content: space-between;
+        gap: 12px;
+      }
+      .brand {
+        font-size: 20px;
+        font-weight: 680;
+        letter-spacing: -0.8px;
+        gap: 10px;
+      }
+      header span {
+        color: #c5d7e2;
+        font-size: 13px;
+      }
+      .brand small {
+        color: #90decf;
+        font: 12px var(--mono);
+        letter-spacing: 0;
+        border: 1px solid #426367;
+        border-radius: 5px;
+        padding: 3px 6px;
+      }
+      .row,
+      footer,
+      .pair {
+        justify-content: space-between;
+        gap: 12px;
+      }
+      h1,
+      h2,
+      p {
+        margin: 0;
+      }
+      h1 {
+        font-size: clamp(26px, 3vw, 36px);
+        letter-spacing: -1.3px;
+        line-height: 1.2;
+        font-weight: 660;
+      }
+      h2 {
+        font-size: 18px;
+        letter-spacing: -0.45px;
+        font-weight: 650;
+      }
+      .lead {
+        margin: 32px 0 23px;
+        flex-wrap: wrap;
+      }
+      .lead p {
+        margin-top: 7px;
+      }
+      p,
+      footer {
+        color: var(--muted);
+        font-size: 14px;
+      }
+      button,
+      input {
+        color: inherit;
+        font: inherit;
+        font-weight: 550;
+        border: 1px solid var(--line);
+        border-radius: 7px;
+        background: white;
+        cursor: pointer;
+      }
+      button {
+        padding: 7px 12px;
+        min-height: 36px;
+      }
+      button:hover:enabled {
+        border-color: var(--teal);
+        color: var(--teal);
+      }
+      button:disabled {
+        opacity: 0.5;
+        cursor: default;
+      }
+      :focus-visible {
+        outline: 3px solid #047bbb;
+        outline-offset: 3px;
+      }
+      .picker {
+        gap: 6px;
+      }
+      .picker label {
+        font-size: 14px;
+        font-weight: 600;
+        margin-right: 5px;
+      }
+      .picker input {
+        padding: 7px 4px 7px 10px;
+        width: 90px;
+        font: 16px var(--mono);
+        height: 40px;
+        cursor: text;
+      }
+      .picker button {
+        font-size: 19px;
+        line-height: 1;
+        width: 40px;
+        height: 40px;
+        padding: 0;
+        display: grid;
+        place-items: center;
+      }
+      .picker svg {
+        width: 18px;
+        fill: none;
+        stroke: currentColor;
+        stroke-width: 1.8;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+      }
+      .workspace {
+        display: grid;
+        grid-template-columns: 1.18fr 1fr;
+        gap: 20px;
+      }
+      .panel {
+        background: white;
+        border: 1px solid var(--line);
+        border-radius: 15px;
+        min-width: 0;
+      }
+      .lattice {
+        padding: 22px 24px 18px;
+        display: flex;
+        flex-direction: column;
+      }
+      nav {
+        gap: 3px;
+        background: #edf2f4;
+        border-radius: 9px;
+        padding: 3px;
+      }
+      nav button {
+        padding: 5px 10px;
+        border-color: transparent;
+        min-height: 30px;
+        background: transparent;
+        color: var(--muted);
+        font-size: 14px;
+      }
+      nav button[aria-pressed="true"] {
+        color: white;
+        background: var(--ink);
+      }
+      nav button[aria-pressed="true"]:hover {
+        color: white;
+        border-color: var(--ink);
+      }
+      .field {
+        flex: 1;
+        display: grid;
+        place-items: center;
+        background: radial-gradient(#dfe6ea 0.8px, transparent 0.95px)
+          center/16px 16px;
+        margin: 18px 0 14px;
+        border-radius: 8px;
+      }
+      #patch {
+        position: relative;
+        width: min(100%, 392px);
+        aspect-ratio: 1;
+      }
+      #patch svg {
+        display: block;
+        width: 100%;
+        height: 100%;
+      }
+      #patch button {
+        border: 0;
+        line-height: 1;
+        position: absolute;
+        transform: translate(-50%, -50%);
+        border-radius: 50%;
+        padding: 0;
+        min-height: 0;
+        width: 13%;
+        aspect-ratio: 1;
+        background: transparent;
+        font: 600 clamp(13px, 1.4vw, 17px) var(--mono);
+      }
+      #patch button:hover {
+        background: #ffffff88;
+      }
+      #patch button:disabled {
+        opacity: 1;
+        color: #8494a0;
+      }
+      #patch button[aria-pressed="true"] {
+        background: var(--event);
+        color: #503500;
+        box-shadow: 0 0 0 3px #fff8;
+      }
+      #patch button small {
+        font: 11px var(--mono);
+        vertical-align: sub;
+      }
+      .legend {
+        gap: 16px;
+        flex-wrap: wrap;
+        justify-content: center;
+        font-size: 12px;
+        color: var(--muted);
+      }
+      .legend span {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+      }
+      i {
+        display: inline-block;
+        background: var(--ink);
+        border-radius: 50%;
+        width: 10px;
+        height: 10px;
+      }
+      i.z,
+      i.x {
+        border-radius: 2px;
+        background: var(--z);
+      }
+      i.x {
+        background: var(--x);
+      }
+      i.event {
+        background: var(--event);
+        width: 12px;
+        height: 12px;
+      }
+      aside {
+        display: grid;
+        gap: 18px;
+      }
+      aside section {
+        padding: 22px 24px;
+      }
+      .prob {
+        font-size: 44px;
+        font-weight: 630;
+        letter-spacing: -2px;
+        line-height: 1.2;
+        margin: 10px 0 12px;
+      }
+      #state {
+        color: var(--teal);
+        font-size: 13px;
+        font-weight: 600;
+      }
+      .meter {
+        height: 10px;
+        position: relative;
+        background: #e7eeef;
+        margin-bottom: 7px;
+        border-radius: 8px;
+      }
+      #bar {
+        background: var(--teal);
+        height: 100%;
+        border-radius: 8px;
+      }
+      .meter:after {
+        content: "";
+        position: absolute;
+        left: calc(50% - 1px);
+        top: -3px;
+        width: 2px;
+        height: 16px;
+        background: var(--ink);
+      }
+      .scale {
+        font: 11px var(--mono);
+        color: var(--muted);
+        margin-bottom: 16px;
+      }
+      .pair {
+        border-top: 1px solid var(--line);
+        padding-top: 14px;
+      }
+      .pair div {
+        flex: 1;
+      }
+      .pair div + div {
+        border-left: 1px solid var(--line);
+        padding-left: 20px;
+      }
+      .pair strong {
+        display: block;
+        font-size: 18px;
+        font-weight: 620;
+        margin-top: 1px;
+      }
+      .pair span {
+        font-size: 13px;
+        color: var(--muted);
+      }
+      #reset {
+        padding: 3px 9px;
+        min-height: 29px;
+        font-size: 13px;
+      }
+      #history {
+        display: grid;
+        grid-template-columns: 52px repeat(8, 1fr);
+        gap: 4px;
+        align-items: center;
+        margin: 16px 0;
+      }
+      #history * {
+        text-align: center;
+        font: 12px var(--mono);
+      }
+      #history button {
+        border: 1px solid transparent;
+        border-radius: 4px;
+        min-height: 30px;
+        padding: 0;
+        background: #edf2f4;
+        color: #526a79;
+      }
+      #history .time {
+        white-space: nowrap;
+        text-align: left;
+        background: none;
+        font:
+          500 12px system-ui,
+          sans-serif;
+      }
+      #history .active {
+        color: var(--teal);
+        font-weight: 700;
+      }
+      #history button[aria-pressed="true"] {
+        background: var(--event);
+        color: #503500;
+        font-weight: 700;
+      }
+      #history .bit:hover {
+        border-color: var(--ink);
+      }
+      #history .absent {
+        color: #93a4af;
+      }
+      #history .bit.changed {
+        outline: 2px solid #c16c33;
+        outline-offset: -2px;
+      }
+      #history .head {
+        color: var(--z);
+        font-weight: 600;
+      }
+      #history .head.x {
+        color: var(--x);
+      }
+      #history .bit.active {
+        box-shadow: inset 0 -2px var(--teal);
+      }
+      footer {
+        padding: 21px 0 32px;
+        flex-wrap: wrap;
+        font-size: 12px;
+      }
+      a {
+        color: var(--teal);
+        text-underline-offset: 3px;
+      }
+      @media (max-width: 870px) {
+        .workspace {
+          grid-template-columns: 1fr 1fr;
+          gap: 12px;
+        }
+        aside section,
+        .lattice {
+          padding: 16px;
+        }
+        .lattice > .row {
+          flex-wrap: wrap;
+        }
+        .legend {
+          gap: 10px;
+        }
+        #history {
+          grid-template-columns: 46px repeat(8, 1fr);
+          gap: 3px;
+        }
+      }
+      @media (max-width: 720px) {
+        .workspace {
+          grid-template-columns: 1fr;
+        }
+        .lead {
+          margin: 22px 0 16px;
+        }
+        header > div {
+          min-height: 56px;
+        }
+        header span {
+          font-size: 12px;
+        }
+        .brand small {
+          display: none;
+        }
+        #patch {
+          max-width: 320px;
+        }
+        .field {
+          margin: 9px 0;
+        }
+        .lead p {
+          font-size: 13px;
+        }
+        .prob {
+          font-size: 38px;
+        }
+        .picker input,
+        .picker button {
+          height: 42px;
+        }
+        #patch button {
+          min-width: 35px;
+        }
+        footer {
+          gap: 5px;
+        }
+        .panel {
+          border-radius: 12px;
+        }
+        aside {
+          gap: 12px;
+        }
+      }
+      @media (max-width: 400px) {
+        header span {
+          max-width: 120px;
+          text-align: right;
+        }
+        .legend {
+          font-size: 11px;
+        }
+        #history {
+          gap: 2px;
+        }
+        #history * {
+          font-size: 11px;
+        }
+        #history .time {
+          font-size: 11px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <div>
+        <div class="brand">
+          <svg width="29" height="29" viewBox="0 0 32 32" aria-hidden="true">
+            <path
+              stroke="#80d8c4"
+              stroke-width="2"
+              fill="none"
+              d="M16 3 29 16 16 29 3 16Z M3 16h26M16 3v26"
+            />
+            <g fill="#abf3e0">
+              <circle cx="16" cy="3" r="3" />
+              <circle cx="16" cy="29" r="3" />
+              <circle cx="3" cy="16" r="3" />
+              <circle cx="29" cy="16" r="3" />
+            </g>
+            <circle cx="16" cy="16" r="4" fill="#ffd164" /></svg
+          >AlphaQubit <small>TypeScript</small>
+        </div>
+        <span>Sycamore memory experiment</span>
+      </div>
+    </header>
+    <main>
+      <div class="row lead">
+        <div>
+          <h1>Shot explorer</h1>
+          <p>Distance 3 · Z basis · 3 rounds · 25,000 held-out shots</p>
+        </div>
+        <div class="picker">
+          <label for="shot">Shot ID</label>
+          <button id="prev" aria-label="Previous shot">
+            <svg viewBox="0 0 20 20"><path d="m12 4-6 6 6 6" /></svg>
+          </button>
+          <input
+            type="number"
+            id="shot"
+            min="1"
+            max="49999"
+            step="2"
+            value="13"
+            required
+            aria-description="Odd numbers from 1 to 49,999"
+          />
+          <button id="next" aria-label="Next shot">
+            <svg viewBox="0 0 20 20"><path d="m8 4 6 6-6 6" /></svg>
+          </button>
+        </div>
+      </div>
+      <div class="workspace">
+        <section class="panel lattice">
+          <div class="row">
+            <h2 id="round">Round 2</h2>
+            <nav aria-label="View a round">
+              <button>1</button><button>2</button><button>3</button
+              ><button>Final</button>
+            </nav>
+          </div>
+          <div class="field">
+            <div id="patch" role="group" aria-label="Stabilizer events"></div>
+          </div>
+          <div class="legend">
+            <span><i></i>Data qubit</span><span><i class="z"></i>Z check</span
+            ><span><i class="x"></i>X check</span
+            ><span><i class="event"></i>Event</span>
+          </div>
+        </section>
+        <aside>
+          <section class="panel" aria-live="polite">
+            <div class="row">
+              <h2>Logical flip probability</h2>
+              <span id="state"></span>
+            </div>
+            <div class="prob" id="probability"></div>
+            <div class="meter"><div id="bar"></div></div>
+            <div class="row scale">
+              <span>0%</span><span>50%</span><span>100%</span>
+            </div>
+            <div class="pair">
+              <div>
+                <span>Model prediction</span><strong id="prediction"></strong>
+              </div>
+              <div>
+                <span id="observed-title">Observed result</span
+                ><strong id="observed"></strong>
+              </div>
+            </div>
+          </section>
+          <section class="panel">
+            <div class="row">
+              <h2>Detection events</h2>
+              <button id="reset">Restore shot</button>
+            </div>
+            <div id="history"></div>
+            <p>
+              Toggle a check on the patch or in the table to run the decoder
+              again. Dashes mark unavailable checks.
+            </p>
+          </section>
+        </aside>
+      </div>
+      <footer>
+        <span
+          >Compact recurrent transformer · 2,246 parameters · Runs locally</span
+        ><a href="https://zenodo.org/records/6804040"
+          >Google Quantum AI data · CC BY 4.0</a
+        >
+      </footer>
+    </main>
+    <!-- bundle -->
+  </body>
+</html>
