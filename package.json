@@ -6,7 +6,7 @@
     "type": "git",
     "url": "git+https://github.com/Lakehouse-Typescript/alphaqubit-typescript.git"
   },
-  "homepage": "https://github.com/Lakehouse-Typescript/alphaqubit-typescript",
+  "homepage": "https://github.com/Lakehouse-Typescript/alphaqubit-typescript#readme",
   "bugs": {
     "url": "https://github.com/Lakehouse-Typescript/alphaqubit-typescript/issues"
   },
@@ -35,6 +35,7 @@
     "LICENSE",
     "NOTICE",
     "FEATURES.md",
+    "GUIDE.md",
     "reference/README.md",
     "reference/*.mjs",
     "reference/*.py",
