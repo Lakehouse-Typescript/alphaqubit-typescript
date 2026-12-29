@@ -1,4 +1,5 @@
 #!/usr/bin/env node
+import { createRequire } from "node:module";
 import { readFileSync, writeFileSync } from "node:fs";
 import { parseArgs } from "node:util";
 import {
@@ -17,7 +18,9 @@ import {
 } from "./index.js";
 import { integer, randomSource } from "./validation.js";
 
-const help = `alphaqubit-ts — rotated surface-code memory experiments
+const help = `alphaqubit-ts: rotated surface-code memory experiments
+
+Usage: alphaqubit-ts <command> [arguments] [options]
 
   demo
   inspect MODEL
@@ -31,7 +34,13 @@ const help = `alphaqubit-ts — rotated surface-code memory experiments
 
 BITS and b8 rows use canonical detector order. A shot JSON file contains
 rounds and final, or measurement rounds and data. Use - for standard input.
-Training defaults to seeded simulation. OUTPUT is created exclusively.`;
+Training defaults to seeded simulation. OUTPUT is created exclusively.
+
+  -h, --help  Show this help
+  --version   Print the package version
+
+Example:
+  alphaqubit-ts demo`;
 
 function read(path: string) {
   return readFileSync(path === "-" ? 0 : path, "utf8");
@@ -79,6 +88,10 @@ const usage: Record<string, { args: number; flags: string[] }> = {
 };
 
 function main(args: string[]) {
+  if (args.length === 1 && args[0] === "--version") {
+    const { version } = createRequire(import.meta.url)("../package.json") as { version: string };
+    return version;
+  }
   const command = args.shift();
   if (
     !command ||
@@ -89,7 +102,7 @@ function main(args: string[]) {
   )
     return help;
   if (!Object.hasOwn(usage, command))
-    throw new Error("Unknown command. Run alphaqubit-ts --help");
+    throw new Error(`Unknown command: ${command}. Run alphaqubit-ts --help`);
   const spec = usage[command];
   const { values, positionals: files } = parseArgs({
     args,
