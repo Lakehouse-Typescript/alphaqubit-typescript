@@ -60,11 +60,15 @@
     "format": "prettier --write src examples/*.mjs examples/*.ts test/*.mjs reference/*.mjs scripts/*.mjs scripts/*.html package.json tsconfig*.json",
     "inspector": "npm run build && node scripts/inspector.mjs",
     "reference:browser": "npm run inspector && node reference/browser.mjs",
-    "reference:package": "node reference/package.mjs"
+    "reference:package": "node reference/package.mjs",
+    "lint": "node scripts/lint.mjs",
+    "lint:folders": "node scripts/lint.mjs --folders",
+    "lint:code": "oxlint . --disable-nested-config --format unix"
   },
   "devDependencies": {
     "@types/node": ">=20",
     "esbuild": ">=0.21",
+    "oxlint": ">=1.95.0",
     "playwright-core": ">=1.45",
     "prettier": ">=3",
     "typescript": ">=5.9"
