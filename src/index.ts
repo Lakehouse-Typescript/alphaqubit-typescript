@@ -38,6 +38,7 @@ export {
   sycamoreDataset,
   type SycamoreLayout,
   type DetectorErrorModel,
+  type DetectorMechanism,
 } from "./data.js";
 export {
   evaluate,

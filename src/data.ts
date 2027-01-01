@@ -246,3 +246,5 @@ function dataset(
     },
   };
 }
+
+export type { Mechanism as DetectorMechanism };
