@@ -37,7 +37,7 @@ rounds and final, or measurement rounds and data. Use - for standard input.
 Training defaults to seeded simulation. OUTPUT is created exclusively.
 
   -h, --help  Show this help
-  --version   Print the package version
+  --version   Print the installed version
 
 Example:
   alphaqubit-ts demo`;

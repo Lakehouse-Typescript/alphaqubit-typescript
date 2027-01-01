@@ -1,6 +1,8 @@
 # AlphaQubit evaluation and training guide
 
-[Quick start](README.md) · [Package API](#use-the-package) · [Training](#train-a-model) · [CLI](#command-line)
+[Project overview](README.md) · [Quick start](README.md#quick-start) · [CLI quick reference](README.md#command-line) · [Features](FEATURES.md)
+
+[Package API](#use-the-package) · [Training](#train-a-model) · [CLI](#command-line)
 
 ## Held-out results
 

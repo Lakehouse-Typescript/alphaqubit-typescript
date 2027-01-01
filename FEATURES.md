@@ -1,5 +1,9 @@
 # Decoder API and data formats
 
+[Project overview](README.md) · [Quick start](README.md#quick-start) · [CLI](README.md#command-line) · [Guide](GUIDE.md)
+
+[Surface-code layout](#surface-code-layout) · [Measurements and detectors](#measurements-and-detectors) · [Decode as rounds arrive](#decode-as-rounds-arrive) · [Model profiles](#model-profiles) · [Training and checkpoints](#training-and-checkpoints) · [File interchange](#file-interchange) · [Evaluation](#evaluation)
+
 ## Surface-code layout
 
 `surfaceCode(distance, basis)` builds a rotated square patch with an odd distance from 3 through 101. Choose `"X"` or `"Z"`. Data sites have row-major indices on the d × d grid. Stabilizers occupy a subset of the (d + 1) × (d + 1) grid in row-major order. At (row, col), a Z check has even row + col, and an X check has odd row + col. Each interior check touches four data sites. A boundary check touches two.

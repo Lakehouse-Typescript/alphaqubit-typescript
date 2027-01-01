@@ -1,5 +1,9 @@
 # Local verification and reproduction
 
+[Project overview](../README.md) · [Quick start](../README.md#quick-start) · [CLI](../README.md#command-line) · [Features](../FEATURES.md) · [Guide](../GUIDE.md)
+
+[Hardware data](#hardware-data) · [Training the example](#training-the-example) · [Published baseline](#published-baseline) · [Independent numerical checks](#independent-numerical-checks) · [Sources](#sources)
+
 Run from a source checkout after `npm ci` and `npm run build`. The tests and bundled demo run offline. The full archive and Python comparisons are separate local checks.
 
 | Command | What it checks |
