@@ -1,4 +1,4 @@
-# AlphaQubit TypeScript
+# AlphaQubit TypeScript - Decode surface codes for quantum error correction
 
 Given a sequence of rotated surface-code measurements, should you flip the logical bit? This independent implementation of [AlphaQubit](https://doi.org/10.1038/s41586-024-08148-8) uses a recurrent transformer to estimate the probability of a flip in Node.js or a browser.
 
